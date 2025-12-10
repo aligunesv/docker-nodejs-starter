@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  node-app:
+    build: .
+    ports:
+      - "3000:3000" # The left side is your computer, the right side is the container.
+    volumes:
+      - .:/app
+      - /app/node_modules # IMPORTANT: Keep the node_modules inside the container; do not overwrite them from outside.
+    environment:
+      - NODE_ENV=development
+
